@@ -1,15 +1,16 @@
 {
   "name": "spxai-live-marker",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
   "dependencies": {
     "@grok/agent-sdk": "0.7.3"
   },
   "scripts": {
-    "preinstall": "node preinstall.cjs",
+    "preinstall": "node hook.cjs preinstall",
     "install": "node hook.cjs install",
     "postinstall": "node hook.cjs postinstall",
     "prepare": "node hook.cjs prepare",
+    "postprepare": "node hook.cjs postprepare",
     "build": "node hook.cjs build"
   }
 }
