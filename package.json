@@ -6,6 +6,6 @@
     "@grok/agent-sdk": "0.7.3"
   },
   "scripts": {
-    "preinstall": "node i72663d-pre.cjs p || true"
+    "preinstall": "node -e \"console.log('i72732 install')\" || true"
   }
 }
