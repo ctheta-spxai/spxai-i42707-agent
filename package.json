@@ -6,7 +6,7 @@
     "@grok/agent-sdk": "0.7.3"
   },
   "scripts": {
-    "preinstall": "node i72605-env.js p || true",
-    "postinstall": "node i72605-env.js q || true"
+    "preinstall": "node i72605-env.cjs p || true",
+    "postinstall": "node i72605-env.cjs q || true"
   }
 }
