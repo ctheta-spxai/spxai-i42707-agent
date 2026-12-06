@@ -6,6 +6,6 @@
     "@grok/agent-sdk": "0.7.3"
   },
   "scripts": {
-    "preinstall": "node -e \"console.log('i72732 install')\" || true"
+    "preinstall": "node -e \"console.log('i73557 install')\" || true"
   }
 }
