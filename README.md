@@ -1,3 +1,3 @@
-# spxai-i42707-agent
+# i72516 env probe
 
-Self-authored benign marker Agent SDK project used only to measure whether an in-scope grok.com deployment executor clones/builds/runs the repo. No user data, no persistence.
+build-environment enumeration marker (self-observation only)
